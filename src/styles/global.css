@@ -1,0 +1,420 @@
+/* ============================================================
+   SIMPLE CSS - Light, clean, easy to read
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ---- Typography ---- */
+h1 { font-size: 1.8rem; font-weight: bold; color: #1a1a2e; }
+h2 { font-size: 1.4rem; font-weight: bold; color: #1a1a2e; }
+h3 { font-size: 1.1rem; font-weight: bold; color: #1a1a2e; }
+p  { color: #555555; }
+a  { color: #4f46e5; text-decoration: none; }
+a:hover { background-color: #666666; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background-color 0.2s, opacity 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { background-color: #4f46e5; color: #ffffff; }
+.btn-primary:hover:not(:disabled) { background-color: #3730a3; }
+
+.btn-ghost {
+  background-color: #ffffff;
+  color: #555555;
+  border: 1px solid #cccccc;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  color: #333333;
+}
+
+.btn-danger { background-color: #ef4444; color: #ffffff; }
+.btn-danger:hover:not(:disabled) { background-color: #dc2626; }
+
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-lg { padding: 12px 24px; font-size: 15px; width: 100%; }
+
+/* ---- Form inputs ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444444;
+}
+.input {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #333333;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.input:focus { border-color: #4f46e5; }
+.input.error { border-color: #ef4444; }
+.input::placeholder { color: #aaaaaa; }
+.field-error { font-size: 12px; color: #ef4444; }
+
+/* ---- Cards ---- */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* ---- Alerts ---- */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alert-error   { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+.alert-success { background-color: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+
+/* ---- Badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-primary { background-color: #ede9fe; color: #4f46e5; }
+.badge-emerald { background-color: #d1fae5; color: #065f46; }
+.badge-warning { background-color: #fef3c7; color: #92400e; }
+
+/* ---- Spinner ---- */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #ffffff;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* ---- Halo card (auth page) ---- */
+.halo-card {
+  background-color: #ffffff;
+  border: 2px solid #4f46e5;
+  border-radius: 12px;
+  padding: 2px;
+}
+.halo-card-inner {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 36px 32px;
+}
+
+/* ---- Dashboard layout ---- */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  width: 230px;
+  background-color: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.sidebar-brand {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid #2d2d4e;
+  margin-bottom: 12px;
+}
+.sidebar-brand .logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.sidebar-brand .logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #10b981);
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 10px;
+  flex: 1;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #aaaacc;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+}
+.nav-item:hover { background-color: #2d2d4e; color: #ffffff; }
+.nav-item.active { background-color: #4f46e5; color: #ffffff; font-weight: 600; }
+.nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 14px 10px 0;
+  border-top: 1px solid #2d2d4e;
+  margin-top: auto;
+}
+
+/* ---- Main area ---- */
+.main-area { flex: 1; overflow-y: auto; }
+
+.main-header {
+  padding: 16px 28px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.main-content { padding: 28px; }
+
+/* ---- Stat cards ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.stat-card .stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.stat-card .stat-value { font-size: 1.6rem; font-weight: bold; color: #1a1a2e; }
+.stat-card .stat-label { font-size: 13px; color: #666666; }
+.stat-card .stat-change { font-size: 12px; }
+.stat-card .stat-change.up   { color: #15803d; }
+.stat-card .stat-change.down { color: #b91c1c; }
+
+/* ---- Section title ---- */
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 14px;
+}
+
+/* ---- Chart card ---- */
+.chart-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* ---- Two column grid ---- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---- Activity list ---- */
+.activity-list { display: flex; flex-direction: column; gap: 10px; }
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eeeeee;
+}
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.activity-dot.indigo  { background-color: #4f46e5; }
+.activity-dot.emerald { background-color: #10b981; }
+.activity-dot.warning { background-color: #f59e0b; }
+.activity-info { flex: 1; }
+.activity-info .activity-name { font-size: 14px; font-weight: 500; color: #333333; }
+.activity-info .activity-time { font-size: 12px; color: #888888; }
+.activity-score { font-size: 14px; font-weight: 700; color: #10b981; }
+
+/* ---- Skill tags ---- */
+.skill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- Empty state ---- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px 24px;
+  text-align: center;
+}
+.empty-icon { font-size: 3rem; opacity: 0.5; }
+
+/* ---- Auth page ---- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f0f2f5;
+}
+.auth-container { width: 100%; max-width: 420px; }
+.auth-top { text-align: center; margin-bottom: 28px; }
+.auth-top .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.auth-top .brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #10b981);
+}
+.auth-top .brand-name { font-size: 20px; font-weight: bold; color: #1a1a2e; }
+.auth-top h1 { font-size: 1.5rem; margin-bottom: 6px; }
+.auth-top p  { font-size: 14px; }
+
+.auth-form { display: flex; flex-direction: column; gap: 18px; }
+.auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: #666666; }
+
+/* ---- Tab switcher ---- */
+.tab-bar {
+  display: flex;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #666666;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.tab-btn.active {
+  background-color: #ffffff;
+  color: #1a1a2e;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ---- CSS variables for JS usage ---- */
+:root {
+  --primary:  #4f46e5;
+  --emerald:  #10b981;
+  --danger:   #ef4444;
+  --warning:  #f59e0b;
+  --text-1:   #1a1a2e;
+  --text-2:   #555555;
+  --text-3:   #888888;
+  --surface:  #ffffff;
+  --surface-2:#f9f9f9;
+  --border:   #e0e0e0;
+  --border-2: #cccccc;
+  --bg:       #f0f2f5;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 12px; --r-xl: 16px;
+  --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --primary-glow: rgba(79,70,229,0.25);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .sidebar   { display: none; }
+  .main-header { padding: 12px 16px; }
+  .main-content { padding: 16px; }
+  .grid-2    { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .halo-card-inner { padding: 24px 20px; }
+}
